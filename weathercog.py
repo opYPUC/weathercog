@@ -4,6 +4,7 @@ import aiohttp
 import json
 import os
 from dotenv import load_dotenv
+from discord.ext import tasks
 
 load_dotenv()
 TOKEN = os.getenv("WEATHER_TOKEN")
