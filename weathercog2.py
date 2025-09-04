@@ -3,6 +3,17 @@ from discord.ext import commands, tasks
 import httpx
 import os
 from dotenv import load_dotenv
+import logging
+
+logger = logging.getLogger(__name__)
+logger.setLevel(logging.DEBUG)
+
+filehandler = logging.FileHandler("logs/weather_logs.log",encoding="utf-8")
+
+formatter = logging.Formatter("%(asctime)s %(levelname)s %(name)s %(message)s","%Y-%m-%d|%H:%M,%S")
+filehandler.setFormatter(formatter)
+
+logger.addHandler(filehandler)
 
 load_dotenv()
 TOKEN = os.getenv("WEATHER_TOKEN")
@@ -71,6 +82,7 @@ class WeatherCog2(commands.Cog):
                 self.weather_message = await channel.send(embed=embed)
             else:
                 await self.weather_message.edit(embed=embed)
+            logger.debug("Обновление эмбеда")
         except discord.HTTPException as e:
             print(f"Ошибка при обновлении сообщения: {e}")
 
