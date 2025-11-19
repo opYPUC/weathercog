@@ -8,9 +8,11 @@ import logging
 logger = logging.getLogger(__name__)
 logger.setLevel(logging.DEBUG)
 
-filehandler = logging.FileHandler("logs/weather_logs.log",encoding="utf-8")
+filehandler = logging.FileHandler("logs/weather_logs.log", encoding="utf-8")
 
-formatter = logging.Formatter("%(asctime)s %(levelname)s %(name)s %(message)s","%Y-%m-%d|%H:%M,%S")
+formatter = logging.Formatter(
+    "%(asctime)s %(levelname)s %(name)s %(message)s", "%Y-%m-%d|%H:%M,%S"
+)
 filehandler.setFormatter(formatter)
 
 logger.addHandler(filehandler)
@@ -20,6 +22,7 @@ TOKEN = os.getenv("WEATHER_TOKEN")
 print(TOKEN)
 
 WEATHER_CHANNEL_ID = 1403805545999237191
+
 
 class WeatherCog2(commands.Cog):
     def __init__(self, bot):
@@ -34,12 +37,7 @@ class WeatherCog2(commands.Cog):
 
     async def fetch_weather(self, city: str):
         async with httpx.AsyncClient() as client:
-            params = {
-                'q': city,
-                'appid': self.API_KEY,
-                'units': 'metric',
-                'lang': 'ru'
-            }
+            params = {"q": city, "appid": self.API_KEY, "units": "metric", "lang": "ru"}
             response = await client.get(self.BASE_URL, params=params)
             return response.json()
 
@@ -54,9 +52,11 @@ class WeatherCog2(commands.Cog):
         embed = discord.Embed(
             title=f"Погода в {city_name}",
             description=f"**{description}**",
-            color=0x3498db
+            color=0x3498DB,
         )
-        embed.add_field(name="Температура", value=f"{temp}°C (ощущается как {feels_like}°C)")
+        embed.add_field(
+            name="Температура", value=f"{temp}°C (ощущается как {feels_like}°C)"
+        )
         embed.add_field(name="Влажность", value=f"{humidity}%")
         embed.add_field(name="Ветер", value=f"{wind_speed} м/с")
         embed.set_footer(text="Данные от OpenWeatherMap")
@@ -89,4 +89,3 @@ class WeatherCog2(commands.Cog):
     @update_weather.before_loop
     async def before_update_weather(self):
         await self.bot.wait_until_ready()
-
